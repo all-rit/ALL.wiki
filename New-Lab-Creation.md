@@ -11,11 +11,37 @@ Note: All folder paths assume we are starting in the client folder
        1. src > components > game > lab#: create a 'pages' folder. This will hold the individual game pages
    1. src > components > quiz > api: create a 'Lab#' folder. This will hold all the quiz questions
    1. src > constants: create a 'lab#' folder. This will hold the constants file for the lab
+   1. src > reducers: create a 'lab#' folder. This will hold lab-specific reducers - App, Game, and RepairReducer
+   1. src > services: create a 'lab#' folder. This will hold lab-specific APIs to connect to the backend- Game, and RepairService
 
 Next, we will employ a top-down strategy, starting with the top of the directory and work downward. 
 ## Constants
-The constants file helps to determine the state of the game, which is used by components like the footer and header
+The constants files help to determine the state of the game, used by components like the footer and header
 
+First update the existing constant file in the **src > constants > index.js** file. This file contains the names and section headers for each lab  
+Append the following code to the constant variable: 'sections' inside index.js
+
+> 
+
+    5:{
+        fullname:"", //NAME OF LAB
+        name: "Lab#", //REPLACE
+        0:{
+            name: "About"
+        },
+        1:{
+            name: "Reading"
+        },
+        2:{
+            name: "Game"
+        },
+        3:{
+            name: "Video"
+        },
+        4:{
+            name: "Quiz"
+        }
+    }
 Create an **index.js** file inside src > constants > lab# with the following content  
 >  
     export const GAME_PLAYING = 'GAME_PLAYING';
@@ -165,10 +191,14 @@ Create a **video.js** file inside src > components > body > lab# with the follow
     export default Video;
 
 ## Landing Page
-We need to add clickable module to the landing page and also include links to the new lab in the sitemap
+We need to add a clickable module to the landing page and also include links to the new lab in the sitemap
 
 ### Index.js
-Add the following code to include the new lab in the landing page
+Before we add code to index.js (landing page), we need to add the lab image to the appropriate folder   
+
+Inside **client > src > assets > labs** upload the image. Ensure it is a square resolution (ie. 700 X 700px)
+
+Once the image is uploaded, we add the following code to include the new lab on the landing page
 
 > 
 
@@ -197,7 +227,38 @@ Add the following code to include the new lab in the landing page
         </div>
       </div>
       </div>
-dont forget to add lab to index.js and sitemap.js
+
+### Sitemap.js
+Add the following code to include the new lab in the sitemap
+
+> 
+
+    <div class="col-md-4">
+      <h4 class="service-heading">
+        <a href="# " onClick={() => handleRedirect(actions, <lab#>, 0)} >Lab #</a> //REPLACE WITH ACTUAL LAB #
+      </h4>
+      <ul>
+        <li><a href="# " onClick={() => handleRedirect(actions,<lab#>,0)} >About</a></li>
+        <li><a href="# " onClick={() => handleRedirect(actions,<lab#>,1)} >Reading</a></li>
+        <li><a href="# " onClick={() => handleRedirect(actions,<lab#>,2)} >Game</a></li>
+        <li><a href="# " onClick={() => handleRedirect(actions,<lab#>,3)} >Video</a></li>
+        <li><a href="# " onClick={() => handleRedirect(actions,<lab#>,4)} >Quiz</a></li>
+      </ul>
+    </div>
+
+## Game
+
+
+## Quiz
+
+## Helpers
+
+## Reducers
+
+## Services
+
+## App.js
+
 
 
 # Back End 
@@ -209,7 +270,7 @@ Note: All folder paths assume we are starting in the server folder
 ## Pre-Work
 1. Creating folders in the following sections:  
    1. controllers: create a 'lab#' folder. This will hold the controller files - GameController and RepairController  
-   1. services: create a 'lab#' folder. This will hold the services files which correspond to the controller files = GameService and RepairService  
+   1. services: create a 'lab#' folder. This will hold the services files which correspond to the controller files - GameService and RepairService  
    1. database > models: create a 'lab#' folder. This will hold the model files specific to the lab - Game and Repair  
        1. src > components > game > lab#:  create a 'components' folder. This will hold all shared game components for that lab  
        1. src > components > game > lab#: create a 'pages' folder. This will hold the individual game pages  
@@ -217,3 +278,10 @@ Note: All folder paths assume we are starting in the server folder
 
 Next, we will employ a top-down strategy, starting with the top of the directory and work downward. 
     
+## Routes
+
+## Controllers
+
+## Services
+
+## Model
