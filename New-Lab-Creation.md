@@ -251,8 +251,10 @@ Add the following code to include the new lab in the sitemap
 
 ## Quiz
 
-This component handles the quiz questions for the specific lab.  
-Once the questions are developed, create an **quizQuestions.js** file inside **src > quiz > api > Lab#**   
+This component handles the quiz questions for the specific lab. For a new lab, we need to create the API file to hold the questions, and then call them inside the app.js file. 
+
+### Quiz API File
+Once the questions are developed, create an **quizQuestions.js** file inside **src > components > quiz > api > Lab#**   
 Inside, initialize the following variable:  
 
 > 
@@ -289,9 +291,16 @@ Here is the breakdown of the code above:
 1. question: this is the question including the question mark -Ie. "What is an audio cue?"
 1. answers: an array of options for the multiple-choice question. Use 4 options. Each option contains a val and content key/value. 
   1. val is 1 if the option is the correct one and 0 if it is incorrect  
-  1. content is actual option - Ie. "A vibration that conveys key information"
-  1. multiple choice denotes whether the question has multiple options that may be correct - ie. "Select all options that apply"
-Quiz questions can be either multiple select or 
+  1. content is the actual option - Ie. "A vibration that conveys key information"
+1. multiple choice denotes whether the question has multiple options that may be correct - ie. "Select all options that apply"
+
+### Quiz App.js 
+Another change to make is in the **App.js** file found in **src > components > quiz**
+
+1. Import the quiz questions at the top of the file like so: `import quizQuestionsLab# from './api/Lab#/quizQuestions';`  
+1. Next, add a case to the switch statement inside **assignQuizQuestions()** function (around line 55), like so: `case #: return quizQuestionsLab#`. This will render the correct quiz questions on the site once the user navigates to the new lab
+
+
 ## Helpers
 
 ## Reducers
