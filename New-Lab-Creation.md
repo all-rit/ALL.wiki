@@ -290,7 +290,7 @@ Here is the breakdown of the code above:
 1. answers: an array of options for the multiple-choice question. Use 4 options. Each option contains a val and content key/value. 
   1. val is 1 if the option is the correct one and 0 if it is incorrect  
   1. content is actual option - Ie. "A vibration that conveys key information"
-  
+  1. multiple choice denotes whether the question has multiple options that may be correct - ie. "Select all options that apply"
 Quiz questions can be either multiple select or 
 ## Helpers
 
