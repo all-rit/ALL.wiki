@@ -251,6 +251,47 @@ Add the following code to include the new lab in the sitemap
 
 ## Quiz
 
+This component handles the quiz questions for the specific lab.  
+Once the questions are developed, create an **quizQuestions.js** file inside **src > quiz > api > Lab#**   
+Inside, initialize the following variable:  
+
+> 
+
+    var quizQuestionsLab# = [  //REPLACE WITH Lab# ie quizQuestionsLab2
+    {
+        question: "   ",
+        answers: [
+            {
+                val: 0,
+                content: "  "
+            },
+            {
+                val: 1,
+                content: "  "
+            },
+            {
+                val: 0,
+                content: "  "
+            },
+            {
+                val: 0,
+                content: "  "
+            }
+
+        ],
+        multiChoice: false
+    }]
+
+
+Here is the breakdown of the code above:
+
+1. quizQuestionsLab#: this is an array of quiz question objects. The example above shows just one item in the array. 
+1. question: this is the question including the question mark -Ie. "What is an audio cue?"
+1. answers: an array of options for the multiple-choice question. Use 4 options. Each option contains a val and content key/value. 
+  1. val is 1 if the option is the correct one and 0 if it is incorrect  
+  1. content is actual option - Ie. "A vibration that conveys key information"
+  
+Quiz questions can be either multiple select or 
 ## Helpers
 
 ## Reducers
