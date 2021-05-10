@@ -301,9 +301,15 @@ Another change to make is in the **App.js** file found in **src > components > q
 1. Next, add a case to the switch statement inside **assignQuizQuestions()** function (around line 55), like so: `case #: return quizQuestionsLab#`. This will render the correct quiz questions on the site once the user navigates to the new lab
 
 
-## Helpers
-
 ## Reducers
+
+## Helpers
+The helpers are used by the redux reducers and the site navigation. Thus, we need to make the following changes inside the GetReducer and Redirect File. 
+### GetReducer
+This file allows the rest of the site to know about the game state. Thus, we need to connect the lab's game reducer to the switch statement.  
+Add the following line: `case #: return state.game#.state` obove the default case. 
+### Redirect
+This file allows the site to display the correct lab on page load and update the redux appropriately. Inside the **stateChange()** function, locate the switch statement and add the following code: `case "Lab#": actions.setLab(#); break;` above the `case ""`. (around line 70)
 
 ## Services
 
