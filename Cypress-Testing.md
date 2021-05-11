@@ -54,7 +54,12 @@ Here is the link to the essential methods and code examples:
 ***
 
 
-## Front End
+## Frontend Tests
+Lorem ipsum
+### Create a New Frontend Test
+Lorem ipsum
 
-
-## Back End
+## Backend Tests
+Lorem ipsum
+### Create a New Backend Test
+Lorem ipsum
