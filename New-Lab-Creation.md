@@ -608,7 +608,9 @@ Now that the controller is created, we need the respective services that will in
 We will create a game and repair service 
 
 ## GameService
+Create **GameService.js** inside **services> lab#** 
 
+> 
     const db = require('../../database');
     exports.submitChoice = (data) => {
 	if (data.usersessionid){
@@ -629,6 +631,7 @@ We will create a game and repair service
     };
 
 ## RepairService
+Create **RepairService.js** inside **services> lab#** 
 
 > 
 	const db = require('../../database');
@@ -646,6 +649,63 @@ We will create a game and repair service
 			});
 	};
 
-
-
 ## Model
+The model defines the column attributes of the table we are creating in the database. We will be creating a table for the repair and the game.  
+
+### Game
+Create **Game.js** inside **services> lab#** 
+> 
+	module.exports = (sequelize, DataTypes) => {
+		const Game = sequelize.define(
+			'GameLab#',
+			{
+				gameid: {                         //AUTOPOPULATE A GAMEID FOR EACH ENTRY
+					type: DataTypes.INTEGER,
+					unique: true,
+					primaryKey: true,
+					autoIncrement: true
+				},
+				usersessionid: {
+					type: DataTypes.BIGINT
+				},
+				correct: { type: DataTypes.BOOLEAN }, //THE DATA TO STORE, SPECIFY THE TYPE: BOOLEAN< STRING, OR INTEGER
+				question: { type: DataTypes.STRING },
+				selectedoption: { type: DataTypes.STRING },
+				options: { type: DataTypes.STRING }
+			},
+			{ tableName: 'lab#_game' }   //REPLACE WITH LAB#
+		);
+		Game.sync();
+		return Game;
+	};
+
+
+### Repair
+Create **Repair.js** inside **services> lab#** 
+> 
+
+	module.exports = (sequelize, DataTypes) => {
+		const Repair = sequelize.define(
+			'RepairLab#',
+			{
+				repairid: {
+					type: DataTypes.INTEGER,
+					unique: true,
+					primaryKey: true,
+					autoIncrement: true
+				},
+				usersessionid: {
+					type: DataTypes.BIGINT
+				},
+				cowAltValue: {                 //REPAIR DATA TO STORE
+					type: DataTypes.STRING
+				}
+			},
+			{ tableName: 'lab#_repair' } //REPLACE LAB #
+		);
+		Repair.sync();
+		return Repair;
+	};
+
+# Ending
+That's all! You've completed the lab. Now, you will open a pull request on github and once merged, see it published onto the site. If you have any questions, please refer to the existing code base for code patterns and examples. In addition, documentation on the database entities can be found in the documentation directory inside the repository.  
