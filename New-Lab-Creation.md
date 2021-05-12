@@ -302,6 +302,121 @@ Another change to make is in the **App.js** file found in **src > components > q
 
 
 ## Reducers
+The reducers allow us to manage the state of the application so other components can appropriately update based on state changes. For example, if the application is in Game Start mode, the footer will disappear to prevent in-game color/font changes.   
+For a new lab, we will be adding a GameReducer and RepairReducer.
+
+### GameReducer
+The game reducer manages the game start and game end. Once the user starts the game, we dispatch a start game action to this reducer in order to change the state, so components like the footer can be aware the game has started. Similarly, once the game ends, we can change the state so components like the navigation can be enabled again.
+
+Create **GameReducer.js** inside **src > components > game > lab#** with the following content
+> 
+	import {
+		GAME_IDLE
+	} from '../../constants/lab#/index'; //UPDATE LAB #
+	
+	export const types = {
+		UPDATE_STATE: '@accessibility-lab/lab#/game/update_state', //UPDATE LAB #
+		ENABLE_END: '@accessibility-lab/lab#/game/enable_end'
+	};
+	
+	export const initialState = {
+		state: GAME_IDLE,
+		end: false
+	};
+	
+	export default (state = initialState, action) => {
+		switch (action.type) {
+			case types.UPDATE_STATE:
+				return {
+					...state,
+					state: action.state
+				};
+			case types.ENABLE_END:
+				return {
+					...state,
+					end: action.state
+				};
+	
+			default:
+				return state;
+		}
+	};
+	
+	export const actions = {
+		updateState: (state) => ({ type: types.UPDATE_STATE, state }),
+		enableEnd: (state) => ({ type: types.ENABLE_END, state })
+	};
+ 
+
+### RepairReducer
+The repair reducer holds the repair changes made in game so that the user may perform repairs again and so that the repaired game may know about the changes.
+
+Create **RepairReducer.js** inside **src > components > game > lab#** with the following content
+
+> 
+
+	export const types = {
+		UPDATE_REPAIR: '@accessibility-lab/lab#/repair/update_repair',
+		UPDATE_TAB: '@accessibility-lab/lab#/repair/update_tab',
+		OPEN_REPAIR: '@accessibility-lab/lab#/repair/open_repair',
+		CLOSE_REPAIR: '@accessibility-lab/lab#/repair/close_repair',
+		UPDATE_POPUP: '@accessibility-lab/lab#/repair/update_popup'
+	};
+	
+	export const initialState = {
+		cowAltValue: '', //REPAIR VALUE, REPLACE WITH RELEVANT VARIABLE NAME
+		currentTab: 1,
+		repairVisible: false,
+		changesApplied: false,
+		popupMessage: ''
+	};
+	export default (state = initialState, action) => {
+		switch (action.type) {
+			case types.UPDATE_REPAIR:
+				return {
+					...state,
+					cowAltValue: action.cowAltValue //REPLACE HERE TOO
+					changesApplied: true
+				};
+
+			case types.UPDATE_TAB:
+				return {
+					...state,
+					currentTab: action.tab
+				};
+
+			case types.OPEN_REPAIR:
+				return {
+					...state,
+					repairVisible: true
+				};
+
+			case types.CLOSE_REPAIR:
+				return {
+					...state,
+					repairVisible: false
+				};
+			case types.UPDATE_POPUP:
+				return {
+					...state,
+					popupMessage: action.message
+				};
+			default:
+				return state;
+		}
+	};
+
+	export const actions = {
+		updateRepair: (cowAltValue) => ({ // PASS IN APPROPRIATE VALUE
+			type: types.UPDATE_REPAIR,
+			cowAltValue
+		}),
+		updatePopup: (message) => ({ type: types.UPDATE_POPUP, message }),
+		updateTab: (tab) => ({ type: types.UPDATE_TAB, tab }),
+		openRepair: () => ({ type: types.OPEN_REPAIR }),
+		closeRepair: () => ({ type: types.CLOSE_REPAIR })
+	};
+
 
 ## Helpers
 The helpers are used by the redux reducers and the site navigation. Thus, we need to make the following changes inside the GetReducer and Redirect File. 
@@ -356,14 +471,19 @@ The code flow is much like the GameService, however, there are two ways of struc
 
 > 
 
-    submitRepair: (availableMessage, unavailableMessage, availableBackgroundColor, unavailableBackgroundColor) => {
-		return API.postWithBody(process.env.REACT_APP_SERVER_URL + endpoints.SUBMIT_REPAIR, {
-			availableMessage,
-			unavailableMessage,
-			availableBackgroundColor,
-			unavailableBackgroundColor
-		});
-	}
+    export default {
+        submitRepair: (cowAltValue,
+                       carAltValue,
+                       burgerAltValue,
+                       catAltValue) => {
+            return API.postWithBody(process.env.REACT_APP_SERVER_URL + endpoints.SUBMIT_REPAIR, {
+                cowAltValue,
+                carAltValue,
+                burgerAltValue,
+                catAltValue
+            });
+        }
+    };
 
 However, if there are multiple repairs, you will want to specify the **activity** that the repair is for and the value in a json format (since tables shouldn't have multivalued attributes)
 
@@ -419,8 +539,113 @@ Next, we will employ a top-down strategy, starting with the top of the directory
     
 ## Routes
 
+The routes allow us to receive the API calls from the front-end services and appropriately route them to the controllers so we can add/update/retrieve data from our database. 
+
+We will begin by adding our controller inputs to the file. Keep in mind, the controllers haven't been created yet, however, for organizational reasons we update the routes file first. 
+
+As mentioned above, the repair and game service send the game and repair information to the backend. Thus we need to import the controllers like so:
+> 
+    //LAB5 Controller
+    let RepairControllerLab# = require('../controllers/lab#/RepairController');
+    let GameControllerLab# = require('../controllers/lab#/GameController');
+
+Next, we declare the routes and call the imported controllers
+
+> 
+    router.post('/lab#/game/choice', GameControllerLab#.submitChoice) 
+    router.post('/lab#/repair/submit', RepairControllerLab#.submitChange);
+The game route will be different depending on what is stored and the exact endpoint in GameService.js in the client side
+
+
 ## Controllers
+The controllers allow us to dispatch the request to appropriate server-side services and respond back to the front end with a success message upon successful data retrieval/creation
+
+We will be creating a repair and game controller that match the routes we declared earlier
+
+### Game Controller 
+This controller stores game relevant data into the database  
+
+Create **GameController.js** inside **controllers > lab#** 
+> 
+
+    const GameService = require('../../services/lab#/GameService');
+    
+    exports.submitChoice = (req, res) => {
+        GameService.submitChoice({
+            usersessionid: req.session.token, //HELPS TO CONNECT GAME DATA TO A USER
+            question: req.body.question, //DATA TO BE STORED, SENT THROUGH req.body
+            correct: req.body.correct, //DATA TO STORE
+            options: req.body.options, //DATA TO STORE
+            selectedoption: req.body.selectedoption, //DATA TO STORE
+        }).then((id) => {
+            req.session.game = id; //STORES GAME ID FOR FUTURE BACKEND CALLS
+            res.sendStatus(200); //SENDS SUCCESS CODE TO THE FRONTEND
+        });
+    };
+
+
+### RepairController
+This controller stores the repair information into the database  
+
+Create **RepairController.js** inside **controllers > lab#** 
+An example of this looks like: 
+> 
+
+	const RepairService = require('../../services/lab#/RepairService');
+	
+	exports.submitChange = (req, res) => {
+		RepairService.submitChange({
+			usersessionid: req.session.token, //ASSOCIATES DATA TO USER
+ 			cowAltValue: req.body.cowAltValue //THIS 'body.cowAltValue' NEEDS TO MATCH THE PARAMETER NAME IN REPAIRSERVICE.JS CLIENT SIDE 
+		}).then(() => {
+			res.sendStatus(200);
+		});
+	};
 
 ## Services
+Now that the controller is created, we need the respective services that will interact with the database model to store the data
+
+We will create a game and repair service 
+
+## GameService
+
+    const db = require('../../database');
+    exports.submitChoice = (data) => {
+	if (data.usersessionid){
+		return db.GameLab#.create({
+			usersessionid: data.usersessionid,
+			question: data.question,
+			correct: data.correct,
+			selectedoption:data.selectedoption,
+			options: data.options
+		}).then((game) => {
+			return game.gameid;
+		}).catch((err) => {
+			console.log(err);
+		})
+	}
+	return Promise.resolve();
+
+    };
+
+## RepairService
+
+> 
+	const db = require('../../database');
+	
+	exports.submitChange = (data) => {
+		return db.RepairLab5.create({
+				usersessionid: data.usersessionid, //USER TO STORE
+				cowAltValue: data.cowAltValue //REPAIR DATA TO STORE
+			})
+			.then(() => {
+				return true;
+			})
+			.catch((err) => {
+				console.log(err);
+			});
+	};
+
+
 
 ## Model
