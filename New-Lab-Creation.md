@@ -247,7 +247,80 @@ Add the following code to include the new lab in the sitemap
     </div>
 
 ## Game
+The game is the central component of the lab. It uses the following format: 
+1. User experiences the software as a normal user
+1. User experiences the software through emulation lens
+1. Game discusses the problems and solutions to address the inaccessible software
+1. User repairs the software using code editor
+1. User views the accessible software with emulation lens
 
+When developing the lab, keep in mind the above format and ensure there is a gamepage for each step listed.   
+It is helpful to sort the activities within the lab into their own folder within **src > components > game > lab# > pages**   
+Also, any commonly used components in the activities should be placed into the **src > components > game > lab# > components** folder. Ie: a form that is reused or a Q/A type component.  
+
+We will be covering the following files in this section:
+* Main.js: Imports all the game pages and is the component we call in App.js
+* GameStart.js: First page user lands on in the Game section, think of this as the instruction screen
+* DementiaAccessible.js: An example game page to demonstrate usage of pageservicetimer
+* Repair.js: The repair page where user makes repairs of the game
+* GameEnd.js: This component calls the gameComplete endpoint to let the database know the user has completed the game
+
+### Main.js
+
+Create a **Main.js** file inside **src > components > game > lab#**
+
+Here is an example of the file 
+
+> 
+    import React, {Component} from 'react';
+    import {connect} from 'react-redux';
+    import {Router} from '@reach/router';
+    import '../../../assets/stylesheets/main.scss';
+    import {actions as gameActions } from "../../../reducers/lab#/GameReducer";
+    import {actions as repairActions } from '../../../reducers/lab#/RepairReducer';
+    import GameStart from './pages/GameStart';
+    import PageLayoutRepair from "./pages/PageLayoutActivity/PageLayoutRepair";
+    import DementiaAccessible from './pages/PageLayoutActivity/DementiaAccessible';
+    import GameEnd from "./pages/GameEnd";
+    const mapStateToProps = (state) => ({
+     state: state
+    });
+  
+    const mapDispatchToProps = dispatch => {
+    return {
+      actions: bindActionCreators({ ...gameActions, ...repairActions}, dispatch),
+    };
+    };
+  
+  
+    class Main extends Component {
+  
+    render() {
+      const {actions, state} = this.props;
+      return (
+        <div className="bottomSpace" >
+          <Router className="app">
+            <GameStart default path="/" actions={actions}/>
+            <PageLayoutRepair path ="/PageLayoutRepair" visible={state.repair5.repairVisible} data={state.repair5}
+                              handlers={actions} state ={state} actions={actions}/>
+            <DementiaAccessible path="/DementiaAccessible" actions={actions} state={state}/>
+            <GameEnd path="/GameEnd" actions={actions} state={state} />
+          </Router>
+        </div>
+      );
+    }
+    }
+  
+    export default connect(mapStateToProps, mapDispatchToProps)(Main);
+
+
+### GameStart.js
+
+### DementiaAccessible.js
+
+### Repair.js
+
+### GameEnd.js
 
 ## Quiz
 
@@ -417,6 +490,18 @@ Create **RepairReducer.js** inside **src > components > game > lab#** with the f
 		closeRepair: () => ({ type: types.CLOSE_REPAIR })
 	};
 
+### Index.js
+Once the reducers are created we need to import them in the index.js file, so they can be accessed anywhere in the application
+
+Import the reducers like so:
+> 
+    import RepairReducer# from './lab#/RepairReducer';
+    import GameReducer# from './lab#/GameReducer';
+Next, add them to the `combineReducers` method:
+> 
+
+    game#: GameReducer#,
+    repair#: RepairReducer#,
 
 ## Helpers
 The helpers are used by the redux reducers and the site navigation. Thus, we need to make the following changes inside the GetReducer and Redirect File. 
