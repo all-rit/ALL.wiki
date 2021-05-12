@@ -380,6 +380,24 @@ However, if there are multiple repairs, you will want to specify the **activity*
 Notice, repair is a json object constructed in the game repair
 ## App.js
 
+The App.js file declares all the routes for the front end. So, when a user navigates to all.rit.edu/Lab#, the proper component will be displayed.  
+In order to add the new lab to the site, we need to add it's routes as well.  
+Begin by importing in the lab components at the top of app.js
+> 
+
+    import {default as AboutLab#} from "./components/body/lab#/about";
+    import {default as ReadingLab#} from "./components/body/lab#/reading";
+    import {default as GameLab#} from "./components/game/lab#/Main";
+    import {default as VideoLab#} from "./components/body/lab#/video";
+
+Next, we need to add the imported component into the router (around line 80). Note, the components are grouped together (ie Reading, Game, etc). Please add new imports in the respective groups for readability and organization purposes. 
+
+1. About Component: Add `<AboutLab# path="/Lab#/"/>` and `<AboutLab5 path="/Lab5/About"/>`
+1. Reading Component: Add `<ReadingLab5 path="/Lab5/Reading"/>`
+1. Game Component: Add `<GameLab5 path="/Lab5/Game/*" />`
+1. Video Component: Add `<VideoLab5 path="/Lab5/Video" />`
+
+
 
 
 # Back End 
