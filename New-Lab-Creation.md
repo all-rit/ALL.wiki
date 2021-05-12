@@ -313,6 +313,71 @@ This file allows the site to display the correct lab on page load and update the
 
 ## Services
 
+This section allows us to make the appropriate api calls to our backend to retrieve (GET) or store (POST) our data from the front end. We will be adding lab-specific files in this section: GameService and RepairService.
+
+### GameService
+
+The GameService allows us to store game-specific data in our backend such as options the user selected in the game. Keep in mind repair specific data is covered in RepairService and time spent on any given page is already handled by PageService.js which does not need to be modified. 
+
+Create **GameService.js** inside **src > services > lab#** . The following is an example of what that gameservice looks like. The specifics depend on the construction of the game and what you want to track during the game. 
+
+> 
+
+    import API from '../API';
+	
+	const endpoints = {
+		SUBMIT_CHOICE: '/lab5/game/choice',
+	};
+	
+	export default {
+		submitChoice: (correct, question,selectedoption,
+					   options) => {
+			return API.postWithBody(process.env.REACT_APP_SERVER_URL + endpoints.SUBMIT_CHOICE, {
+				correct,
+				question,
+				selectedoption,
+				options
+			});
+		}
+	};
+
+Here is the breakdown of the code above: 
+
+1. Notice, we import the API file above, this allows us to leverage the existing POST and GET calls.
+1. We define the comma-separated endpoints using a constant.
+1. We export the `submitChoice()`function so that the game can call this function. If you have more than one function, simply append it below using a comma
+    1. Notice the parameters are the react server url (our backend) + the specific endpoint
+    1. We pass into the body our data we want to store. In this case we are storing data related to in-game question/answers.
+
+### RepairService
+The RepairService allows us to store information pertaining to the repair. Every time the user clicks submit repair, this service is called.   
+Create **RepairService.js** inside **src > services > lab#** 
+The code flow is much like the GameService, however, there are two ways of structuring it. If there is only one repair performed in the game, then you may pass in the body the exact choices made by the user like so: 
+
+> 
+
+    submitRepair: (availableMessage, unavailableMessage, availableBackgroundColor, unavailableBackgroundColor) => {
+		return API.postWithBody(process.env.REACT_APP_SERVER_URL + endpoints.SUBMIT_REPAIR, {
+			availableMessage,
+			unavailableMessage,
+			availableBackgroundColor,
+			unavailableBackgroundColor
+		});
+	}
+
+However, if there are multiple repairs, you will want to specify the **activity** that the repair is for and the value in a json format (since tables shouldn't have multivalued attributes)
+
+> 
+
+    export default {
+        submitRepair: (activity, repair) => {
+            return API.postWithBody(process.env.REACT_APP_SERVER_URL + endpoints.SUBMIT_REPAIR, {
+                activity, repair
+            })
+        }
+    };
+
+Notice, repair is a json object constructed in the game repair
 ## App.js
 
 
