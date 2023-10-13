@@ -320,6 +320,57 @@ Here is an example of the file
 
 ### Repair.js
 
+The repair component is essential to each exercise, as this is the interactive section for the participant. When developing a Repair.js file, there is a component library developed specifically for implementing the interactive codeblocks used in the repair sections that will highlight inputted text based on the code language the developer is looking to emulate. The code block components can be found in the Client > src > components > all-components > CodeBlockComponents folder in the repository. These components include: 
+
+1) Codeblock.js - The dynamic black background used to hold all of the text components used in the code block
+2) CodeLine.js - Functions as a flex row wrapper that will line up all of its children in a single line of code
+3) ReactText.jsx - ReactText is a wrapper class that will style its children by parsing the inputted text for keywords, such as const, var, useState, useEffect, etc and color those words in the codeblock similarly to how React.js would look in an IDE. Only a string value can be inputted in ReactText.
+4) JSONText.jsx - JSONText.jsx is a wrapper class that will style its children by parsing the inputted text for operators, and colored the rest of the text a singular color, similar to how a JSON file looks in an IDE. Only a string value can be inputted.
+5) HTMLTag.jsx - Another wrapper class that is implemented when the developer would like to insert HTML elements into the codeblock, the HTMLTag will automatically style those elements. Only a String can be passed in.
+6) HTMLText.jsx - A simple wrapper class that is implemented when the developer wishes to insert text under an HTMLTag component, and colors the text a singular color as it would appear in an IDE.
+7) Tab.jsx - A Tab component will move an element 3 spaces to the right without need to insert multiple HTML spaces. Should be called inside of a CodeLine component, NOT inside of any of the Text or Tag components.
+8) CodeBlockInput.jsx - A styled input that will accept any standard input parameters. Should be called inside a CodeLine component.
+
+> 
+     <CodeBlock fileName={fileName}>
+          <ReactText>export const ReactText = (props) = &#123;</ReactText>
+
+          <CodeLine>
+            <Tab /> <ReactText> const handleNext = () =&#62; </ReactText>
+          </CodeLine>
+
+          <CodeLine>
+            <Tab /> <Tab />
+            <ReactText> const input = </ReactText>
+            <CodeBlockInput
+              attributes={{
+                id: 1,
+                name: "example",
+                type: "text",
+                defaultValue: 1,
+                placeholder: "Enter Code Here",
+              }}
+            />
+            <ReactText>;</ReactText>
+          </CodeLine>
+
+          <ReactText>&#125;</ReactText>
+          <ReactText>export default ReactText;</ReactText>
+
+          <JSONText> variable: jsonvariable </JSONText>
+
+          <HTMLTag> &#60;div className = &ldquo;coolCSS&rdquo;&#62; </HTMLTag> // This will appear as <div className = "coolCSS">
+
+          <CodeLine>
+            <Tab />
+            <HTMLText> hello this is html text </HTMLText>
+          </CodeLine>
+
+          <HTMLTag>&#60;/div&#62;</HTMLTag>
+        </CodeBlock>
+
+A quick breakdown of the above code shows how to implement each of these Repair components, such that they will display the proper coloring and styling based on code the developer plans to implement in the code block.
+
 ### GameEnd.js
 
 ## Quiz
