@@ -95,7 +95,7 @@ const About = (props) => {
 };
 
 export default About;
-
+>
 
 ### Reading
 This reading component defines the accessibility issue and provides a realistic case study
