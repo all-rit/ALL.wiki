@@ -56,28 +56,29 @@ This component gives an introduction to the lab and the topics that will be cove
 Create an **about.js** file inside src > components > body > lab# with the following content  
  
 > 
+```js
 
-    import React, { useEffect, useState } from "react";
-import Spinner from "../../common/Spinner/Spinner";
-import LabService from "../../services/LabService";
-import UserLabService from "../../services/UserLabService";
-import useScroll from "../../use-hooks/useScroll";
+import React, { useEffect, useState } from "react";
+    import Spinner from "../../common/Spinner/Spinner";
+    import LabService from "../../services/LabService";
+    import UserLabService from "../../services/UserLabService";
+    import useScroll from "../../use-hooks/useScroll";
 
-const About = (props) => {
-  const { user, labID } = props;
-  const [aboutText, setAboutText] = useState(null);
+    const About = (props) => {
+      const { user, labID } = props;
+      const [aboutText, setAboutText] = useState(null);
 
-  useScroll();
+      useScroll();
 
-  useEffect(() => {
-    if (user?.firstname !== null && user !== null) {
-      UserLabService.user_complete_about(user.userid, labID);
-    }
-    UserLabService.complete_about(labID);
-    LabService.getLabAbout(labID).then((data) => {
-      setAboutText(data[0]);
-    });
-  }, [user, labID]);
+      useEffect(() => {
+        if (user?.firstname !== null && user !== null) {
+          UserLabService.user_complete_about(user.userid, labID);
+        }
+      UserLabService.complete_about(labID);
+      LabService.getLabAbout(labID).then((data) => {
+        setAboutText(data[0]);
+      });
+    }, [user, labID]);
 
   if (!aboutText) {
     return (
@@ -95,7 +96,9 @@ const About = (props) => {
 };
 
 export default About;
->
+
+```
+
 
 ### Reading
 This reading component defines the accessibility issue and provides a realistic case study
