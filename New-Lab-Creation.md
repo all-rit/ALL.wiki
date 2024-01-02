@@ -57,27 +57,44 @@ Create an **about.js** file inside src > components > body > lab# with the follo
  
 > 
 
-    import React, {useEffect} from "react";
-    import {LAB_ID} from '../../../constants/<lab#>';  
-    import UserLabService from '../../../services/UserLabService';
+    import React, { useEffect, useState } from "react";
+import Spinner from "../../common/Spinner/Spinner";
+import LabService from "../../services/LabService";
+import UserLabService from "../../services/UserLabService";
+import useScroll from "../../use-hooks/useScroll";
 
-    const About = (lab) => {
-        useEffect(() => {
-            return () => {
-                UserLabService.complete_about(LAB_ID);
-            }
-        });
+const About = (props) => {
+  const { user, labID } = props;
+  const [aboutText, setAboutText] = useState(null);
 
-        return (
-            <div className="study">
-                <p>
-                   Content goes here
-                </p>
-            </div>
-        );
-    };
+  useScroll();
 
-    export default About;
+  useEffect(() => {
+    if (user?.firstname !== null && user !== null) {
+      UserLabService.user_complete_about(user.userid, labID);
+    }
+    UserLabService.complete_about(labID);
+    LabService.getLabAbout(labID).then((data) => {
+      setAboutText(data[0]);
+    });
+  }, [user, labID]);
+
+  if (!aboutText) {
+    return (
+      <div className="landingpage__row">
+        <Spinner />
+      </div>
+    );
+  }
+
+  return (
+    <div className="study">
+      <p>{aboutText?.about}</p>
+    </div>
+  );
+};
+
+export default About;
 
 
 ### Reading
