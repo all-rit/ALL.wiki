@@ -52,9 +52,8 @@ Create an **index.js** file inside src > constants > lab# with the following con
 In this section we will be adding the about, reading and video components
 
 ### About
-This component gives an introduction to the lab and the topics that will be covered. Refer to the other labs for content inspiration and formatting  
-Create an **about.js** file inside src > components > body > lab# with the following content  
- 
+This is a database-driven component that gives an introduction to the lab and the topics that will be covered. To add an about section for a new lab, you must log in to DataGrip using the all_db@localhost database, go to the database labelled 'testing' at ball@rit.edu, and find the 'labs' table. If the lab you are currently working on has been entered into the table, find the 'about' column for the specified lab, and enter the About text for the lab. Look to previous lab's about sections for inspiration.
+
 > 
 ```js
 
