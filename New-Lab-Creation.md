@@ -105,7 +105,7 @@ export default About;
 ### Reading
 This is a database-driven component that gives context to the lab topic and what the participant will be learning. To add an reading section for a new lab, you must log in to DataGrip using the all_db@localhost database, go to the database labelled 'testing', and find the 'labs' table. If the lab you are currently working on has been entered into the table, find the 'reading' column for the specified lab, and enter information for both the pie chart and reading paragraphs for the lab. Below is a working example of how an Reading section should be inputted in the reading column, including how to set up the pie chart on top of the page:
 
-
+```json
     "piechart":
        {"header":"Pie chart header name",
        "caption":[""],
@@ -163,7 +163,7 @@ This is a database-driven component that gives context to the lab topic and what
     }
   }
   
- 
+ ```
 > 
 
 ```js
