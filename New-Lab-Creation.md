@@ -511,30 +511,73 @@ Inside, initialize the following variable:
 
 > 
 
-    var quizQuestionsLab# = [  //REPLACE WITH Lab# ie quizQuestionsLab2
-    {
-        question: "   ",
-        answers: [
-            {
-                val: 0,
-                content: "  "
-            },
-            {
-                val: 1,
-                content: "  "
-            },
-            {
-                val: 0,
-                content: "  "
-            },
-            {
-                val: 0,
-                content: "  "
-            }
+    ```json
+[
+  {
+    question: "[Quiz question]",
+    answers: [
+      {
+        val: 0, <- If this answer is incorrect, set the value to 0
+        type: "0",
+        content:
+          "[Quiz answer option]",
+      },
+      {
+        val: 1, <- If answer is correct, set the value to 1
+        type: "1",
+        content:
+          "[Quiz answer option]",
+      },
+      {
+        val: 0,
+        type: "2",
+        content:
+          "[Quiz answer option]",
+      },
+      {
+        val: 0,
+        type: "3",
+        content: "[Quiz answer option]",
+      },
+    ],
+    multiChoice: false, <- To set if multiple answers are required, select True. If only one answer is correct, select false
+  },
+  {
+    question:
+      "[Quiz question]",
+    answers: [
+      {
+        val: 1,
+        type: "0",
+        content: "[Quiz answer option]",
+      },
+      {
+        val: 1,
+        type: "1",
+        content: "[Quiz answer option]",
+      },
+      {
+        val: 1,
+        type: "2",
+        content: "[Quiz answer option]",
+      },
+      {
+        val: 1,
+        type: "3",
+        content: "[Quiz answer option]",
+      },
+      {
+        val: 0,
+        type: "4",
+        content: "[Quiz answer option]",
+      },
+    ],
+    multiChoice: true,
+  }
+];
 
-        ],
-        multiChoice: false
-    }]
+export default quizQuestionsLab[lab#];
+```
 
 
 Here is the breakdown of the code above:
