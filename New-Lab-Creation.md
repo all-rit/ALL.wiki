@@ -46,6 +46,7 @@ Append the following code to the constant variable: 'sections' inside index.js
     }
  }
 ```
+>
 Create an **index.js** file inside src > constants > lab# with the following content  
 >  
     export const GAME_PLAYING = 'GAME_PLAYING';
