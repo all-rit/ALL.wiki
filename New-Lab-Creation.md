@@ -575,16 +575,6 @@ This is a database-driven component that handles the generation of quiz question
 export default quizQuestionsLab[lab#];
 ```
 
-
-Here is the breakdown of the code above:
-
-1. quizQuestionsLab#: this is an array of quiz question objects. The example above shows just one item in the array. 
-1. question: this is the question including the question mark -Ie. "What is an audio cue?"
-1. answers: an array of options for the multiple-choice question. Use 4 options. Each option contains a val and content key/value. 
-  1. val is 1 if the option is the correct one and 0 if it is incorrect  
-  1. content is the actual option - Ie. "A vibration that conveys key information"
-1. multiple choice denotes whether the question has multiple options that may be correct - ie. "Select all options that apply"
-
 ### Quiz App.js 
 Another change to make is in the **App.js** file found in **src > components > quiz**
 
