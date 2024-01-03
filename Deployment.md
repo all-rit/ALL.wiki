@@ -15,7 +15,9 @@ When anticipating the delivery of a new Lab teams must follow the guidelines to 
 
 Well, it just does. period. I'm kidding, the two stages of the deployment pipeline take place in two similar actions. These GitHub actions allow for the automatic deployment to the production and staging server after the merge happens to either the **dev** or **prod** branches receive a merge commit. This will limit the need for a developer to sign on to the production server or staging server and perform the actions. The steps of the deployment process across the two are both the same, except they are directed to two separate servers with different addresses. This is crucial as it allows the team to see their changes on the dev branch in a production clone environment.
 
-The two actions files are 
-
-
+The two actions deployment files are 
+* Production-Deployment
+   [deploy.yaml](https://github.com/all-rit/ALL/blob/dev/.github/workflows/deploy.yaml)
+* Staging-Deployment
+   [staging-deploy.yaml](https://github.com/all-rit/ALL/blob/dev/.github/workflows/staging-deploy.yaml)
 
