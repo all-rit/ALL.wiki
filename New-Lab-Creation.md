@@ -22,6 +22,7 @@ First update the existing constant file in the **src > constants > index.js** fi
 Append the following code to the constant variable: 'sections' inside index.js
 
 > 
+
 ```json
 {
     5:{
