@@ -9,8 +9,13 @@ When anticipating the delivery of a new Lab teams must follow the guidelines to 
 *  After this monitor the staging deployment and ensure that it is deployed
 *  Set the lab to active in the database if the lab does not appear on the home page.
 2. Review changes and test Lab on [Staging URL](ball.rit.edu) and direct it to outreach and other teams to provide testing feedback
-3. Then create a new Pull request to for final review and after approval deployment will start.
+3. Then create a new Pull Request to for final review and after approval deployment will start.
 
 ## How does Deployment Work?
+
+Well, it just does. period. I'm kidding, the two stages of the deployment pipeline take place in two similar actions. These GitHub actions allow for the automatic deployment to the production and staging server after the merge happens to either the **dev** or **prod** branches receive a merge commit. This will limit the need for a developer to sign on to the production server or staging server and perform the actions. The steps of the deployment process across the two are both the same, except they are directed to two separate servers with different addresses. This is crucial as it allows the team to see their changes on the dev branch in a production clone environment.
+
+The two actions files are 
+
 
 
