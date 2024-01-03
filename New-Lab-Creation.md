@@ -22,7 +22,7 @@ First update the existing constant file in the **src > constants > index.js** fi
 Append the following code to the constant variable: 'sections' inside index.js
 
 > 
-
+```json
     5:{
         fullname:"", //NAME OF LAB
         name: "Lab#", //REPLACE
@@ -42,6 +42,7 @@ Append the following code to the constant variable: 'sections' inside index.js
             name: "Quiz"
         }
     }
+```
 Create an **index.js** file inside src > constants > lab# with the following content  
 >  
     export const GAME_PLAYING = 'GAME_PLAYING';
