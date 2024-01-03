@@ -503,15 +503,11 @@ A quick breakdown of the above code shows how to implement each of these Repair 
 
 ## Quiz
 
-This component handles the quiz questions for the specific lab. For a new lab, we need to create the API file to hold the questions, and then call them inside the app.js file. 
-
-### Quiz API File
-Once the questions are developed, create an **quizQuestions.js** file inside **src > components > quiz > api > Lab#**   
-Inside, initialize the following variable:  
+This is a database-driven component that handles the generation of quiz questions for the specified lab. To add a new set of questions for a Quiz section for a new lab, you must log in to DataGrip using the all_db@localhost database, go to the database labelled 'testing', and find the 'labs' table. If the lab you are currently working on has been entered into the table, find the 'quiz' column for the specified lab, and enter the agreed upon questions and their respective answers. Below is a working example of how a Quiz section should be inputted in the quiz column, including how to set up correct/incorrect answers and allow multiple correct answers:
 
 > 
 
-```json
+```js
 [
   {
     question: "[Quiz question]",
