@@ -23,11 +23,11 @@ Append the following code to the constant variable: 'sections' inside index.js
 
 > 
 
-```json
+```js
 {
-    5:{
-        fullname:"", //NAME OF LAB
-        name: "Lab#", //REPLACE
+    labid :{
+        fullname: "Lab Name",
+        name: "Lab #",
         0:{
             name: "About"
         },
@@ -59,9 +59,8 @@ In this section we will be adding the about, reading and video components
 ### About
 This is a database-driven component that gives an introduction to the lab and the topics that will be covered. To add an about section for a new lab, you must log in to DataGrip using the all_db@localhost database, go to the database labelled 'testing' at ball@rit.edu, and find the 'labs' table. If the lab you are currently working on has been entered into the table, find the 'about' column for the specified lab, and enter the About text for the lab. Below is a working example of how an About section should look:
 
-```json
+
 In this lab, you will learn about the importance of [lab topic]. You will learn about issues related to a [problems presented by the lab topic], increase your understanding through an interactive module about [lab topic], view related media to reinforce the topic, and take a quiz to test your knowledge. Click "Next" to start!
-```
 
 > 
 ```js
