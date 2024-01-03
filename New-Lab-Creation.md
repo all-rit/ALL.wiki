@@ -52,7 +52,10 @@ Create an **index.js** file inside src > constants > lab# with the following con
 In this section we will be adding the about, reading and video components
 
 ### About
-This is a database-driven component that gives an introduction to the lab and the topics that will be covered. To add an about section for a new lab, you must log in to DataGrip using the all_db@localhost database, go to the database labelled 'testing' at ball@rit.edu, and find the 'labs' table. If the lab you are currently working on has been entered into the table, find the 'about' column for the specified lab, and enter the About text for the lab. Look to previous lab's about sections for inspiration.
+This is a database-driven component that gives an introduction to the lab and the topics that will be covered. To add an about section for a new lab, you must log in to DataGrip using the all_db@localhost database, go to the database labelled 'testing' at ball@rit.edu, and find the 'labs' table. If the lab you are currently working on has been entered into the table, find the 'about' column for the specified lab, and enter the About text for the lab. Below is a working example of how an About section should look:
+
+
+In this lab, you will learn about the importance of [lab topic]. You will learn about issues related to a [problems presented by the lab topic], increase your understanding through an interactive module about [lab topic], view related media to reinforce the topic, and take a quiz to test your knowledge. Click "Next" to start!
 
 > 
 ```js
@@ -100,8 +103,66 @@ export default About;
 
 
 ### Reading
-This reading component defines the accessibility issue and provides a realistic case study
-Create a **reading.js** file inside src > components > body > lab# with the following content  
+This is a database-driven component that gives context to the lab topic and what the participant will be learning. To add an reading section for a new lab, you must log in to DataGrip using the all_db@localhost database, go to the database labelled 'testing', and find the 'labs' table. If the lab you are currently working on has been entered into the table, find the 'reading' column for the specified lab, and enter information for both the pie chart and reading paragraphs for the lab. Below is a working example of how an Reading section should be inputted in the reading column, including how to set up the pie chart on top of the page:
+
+
+    "piechart":
+       {"header":"Pie chart header name",
+       "caption":[""],
+       "data":{
+          "labels": [
+                "Data Label", "Data Label", "Data Label", "Data Label"
+             ],
+          "datasets": [
+                   {
+                   "label": "Dataset Label",
+                   "borderColor": "Black",
+                   "backgroundColor": [
+                      "#283D3B",
+                      "#197278",
+                      "#83A8A6",
+                      "#EDDDD4"
+                  ],
+                   "data": [59,44,32,29],
+                   "borderWidth": "1"
+                   }
+             ]
+          }
+    },
+    "description":{
+       "header":"Reading Header",
+       "content":"Reading content (use sourcing and data to back up content assertions)"
+    },
+    "body":[
+        {
+            "header":"Body Header",
+            "type":"study__list",
+            "content":["Body content (use data from sourced"]
+        },
+       {
+          "header":"Body Header",
+          "type":"",
+          "content":["Body Content"]
+       }
+    ],
+    "footer":{
+       "links":[
+            {
+                "name":"Source Name",
+                "link":"Source link"
+            },
+            {
+                "name":"Source Name",
+                "link":"Source link"
+            },
+            {
+                "name":"Source Name",
+                "link":"Source link"
+            }
+        ]
+    }
+  }
+  
  
 > 
 
