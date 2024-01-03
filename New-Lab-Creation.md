@@ -511,7 +511,7 @@ Inside, initialize the following variable:
 
 > 
 
-    ```json
+```json
 [
   {
     question: "[Quiz question]",
