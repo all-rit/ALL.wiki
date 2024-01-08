@@ -168,8 +168,6 @@ This is a database-driven component that gives context to the lab topic and what
             }
         ]
     }
-  }
-  
  ```
 > 
 
