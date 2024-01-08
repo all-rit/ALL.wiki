@@ -284,7 +284,7 @@ This video component displays empathy-creating videos from youtube
 Create a **video.js** file inside src > components > body > lab# with the following content  
  
 > 
-
+```js
     import React, {useEffect} from "react";
     
     import {LAB_ID} from '../../../constants/<lab#>';
@@ -317,7 +317,7 @@ Create a **video.js** file inside src > components > body > lab# with the follow
     };
     
     export default Video;
-
+```
 ## Landing Page
 We need to add a clickable module to the landing page and also include links to the new lab in the sitemap
 
@@ -329,7 +329,7 @@ Inside **client > src > assets > labs** upload the image. Ensure it is a square 
 Once the image is uploaded, we add the following code to include the new lab on the landing page
 
 > 
-
+```js
     <div class="row"> //IF THIS IS AN ODD LAB IE LAB 3, THEN DON'T CREATE A NEW ROW
       <div class="col-md-4 portfolio-item">
         <a
@@ -355,12 +355,12 @@ Once the image is uploaded, we add the following code to include the new lab on 
         </div>
       </div>
       </div>
-
+```
 ### Sitemap.js
 Add the following code to include the new lab in the sitemap
 
 > 
-
+```
     <div class="col-md-4">
       <h4 class="service-heading">
         <a href="# " onClick={() => handleRedirect(actions, <lab#>, 0)} >Lab #</a> //REPLACE WITH ACTUAL LAB #
@@ -373,7 +373,7 @@ Add the following code to include the new lab in the sitemap
         <li><a href="# " onClick={() => handleRedirect(actions,<lab#>,4)} >Quiz</a></li>
       </ul>
     </div>
-
+```
 ## Exercise
 The exercise is the central component of the lab. It uses the following format: 
 1. User experiences the software as a normal user
@@ -399,7 +399,8 @@ Create a **Main.js** file inside **src > components > exercise > lab#**
 
 Here is an example of the file 
 
-> 
+
+```js
     import React, {Component} from 'react';
     import {connect} from 'react-redux';
     import {Router} from '@reach/router';
@@ -441,7 +442,7 @@ Here is an example of the file
   
     export default connect(mapStateToProps, mapDispatchToProps)(Main);
 
-
+```
 ### ExerciseStart.js
 
 ### DementiaAccessible.js
@@ -459,7 +460,7 @@ The repair component is essential to each exercise, as this is the interactive s
 7) Tab.jsx - A Tab component will move an element 3 spaces to the right without need to insert multiple HTML spaces. Should be called inside of a CodeLine component, NOT inside of any of the Text or Tag components.
 8) CodeBlockInput.jsx - A styled input that will accept any standard input parameters. Should be called inside a CodeLine component.
 
-> 
+```js
      <CodeBlock fileName={fileName}>
           <ReactText>export const ReactText = (props) = &#123;</ReactText>
 
@@ -496,7 +497,7 @@ The repair component is essential to each exercise, as this is the interactive s
 
           <HTMLTag>&#60;/div&#62;</HTMLTag>
         </CodeBlock>
-
+```
 A quick breakdown of the above code shows how to implement each of these Repair components, such that they will display the proper coloring and styling based on code the developer plans to implement in the code block.
 
 ### ExerciseEnd.js
@@ -590,7 +591,7 @@ For a new lab, we will be adding a ExerciseReducer and RepairReducer.
 The exercise reducer manages the exercise start and exercise end. Once the user starts the exercise, we dispatch a start exercise action to this reducer in order to change the state, so components like the footer can be aware the exercise has started. Similarly, once the exercise ends, we can change the state so components like the navigation can be enabled again.
 
 Create **ExerciseReducer.js** inside **src > components > exercise > lab#** with the following content
-> 
+```js
 	import {
 		GAME_IDLE
 	} from '../../constants/lab#/index'; //UPDATE LAB #
@@ -628,14 +629,13 @@ Create **ExerciseReducer.js** inside **src > components > exercise > lab#** with
 		enableEnd: (state) => ({ type: types.ENABLE_END, state })
 	};
  
-
+```
 ### RepairReducer
 The repair reducer holds the repair changes made in exercise so that the user may perform repairs again and so that the repaired exercise may know about the changes.
 
 Create **RepairReducer.js** inside **src > components > exercise > lab#** with the following content
 
-> 
-
+```js
 	export const types = {
 		UPDATE_REPAIR: '@accessibility-lab/lab#/repair/update_repair',
 		UPDATE_TAB: '@accessibility-lab/lab#/repair/update_tab',
@@ -697,20 +697,20 @@ Create **RepairReducer.js** inside **src > components > exercise > lab#** with t
 		openRepair: () => ({ type: types.OPEN_REPAIR }),
 		closeRepair: () => ({ type: types.CLOSE_REPAIR })
 	};
-
+```
 ### Index.js
 Once the reducers are created we need to import them in the index.js file, so they can be accessed anywhere in the application
 
 Import the reducers like so:
-> 
+```js
     import RepairReducer# from './lab#/RepairReducer';
     import ExerciseReducer# from './lab#/ExerciseReducer';
+```
 Next, add them to the `combineReducers` method:
-> 
-
+```js
     exercise#: ExerciseReducer#,
     repair#: RepairReducer#,
-
+```
 ## Helpers
 The helpers are used by the redux reducers and the site navigation. Thus, we need to make the following changes inside the GetReducer and Redirect File. 
 ### GetReducer
@@ -730,7 +730,7 @@ The ExerciseService allows us to store exercise-specific data in our backend suc
 Create **ExerciseService.js** inside **src > services > lab#** . The following is an example of what that exerciseservice looks like. The specifics depend on the construction of the exercise and what you want to track during the exercise. 
 
 > 
-
+```js
     import API from '../API';
 	
 	const endpoints = {
@@ -748,7 +748,7 @@ Create **ExerciseService.js** inside **src > services > lab#** . The following i
 			});
 		}
 	};
-
+```js
 Here is the breakdown of the code above: 
 
 1. Notice, we import the API file above, this allows us to leverage the existing POST and GET calls.
