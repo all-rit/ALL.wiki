@@ -6,17 +6,17 @@ Note: All folder paths assume we are starting in the client folder
 ## Pre-Work
 1. Creating folders in the following sections:  
    1. src > components > body: create a 'lab#' folder. This will hold the about, reading and video file  
-   1. src > components > game: create a 'lab#' folder. This will hold all the game components   
-       1. src > components > exercise > lab#:  create a 'components' folder. This will hold all shared game components for that lab
-       1. src > components > exercise > lab#: create a 'pages' folder. This will hold the individual game pages
+   1. src > components > exercise: create a 'lab#' folder. This will hold all the exercise components   
+       1. src > components > exercise > lab#:  create a 'components' folder. This will hold all shared exercise components for that lab
+       1. src > components > exercise > lab#: create a 'pages' folder. This will hold the individual exercise pages
    1. src > components > quiz > api: create a 'Lab#' folder. This will hold all the quiz questions
    1. src > constants: create a 'lab#' folder. This will hold the constants file for the lab
-   1. src > reducers: create a 'lab#' folder. This will hold lab-specific reducers - App, Game, and RepairReducer
-   1. src > services: create a 'lab#' folder. This will hold lab-specific APIs to connect to the backend- Game, and RepairService
+   1. src > reducers: create a 'lab#' folder. This will hold lab-specific reducers - App, Exercise, and RepairReducer
+   1. src > services: create a 'lab#' folder. This will hold lab-specific APIs to connect to the backend- Exercise, and RepairService
 
 Next, we will employ a top-down strategy, starting with the top of the directory and work downward. 
 ## Constants
-The constants files help to determine the state of the game, used by components like the footer and header
+The constants files help to determine the state of the exercise, used by components like the footer and header
 
 First update the existing constant file in the **src > constants > index.js** file. This file contains the names and section headers for each lab  
 Append the following code to the constant variable: 'sections' inside index.js
@@ -35,7 +35,7 @@ Append the following code to the constant variable: 'sections' inside index.js
             name: "Reading"
         },
         2:{
-            name: "Game"
+            name: "Exercise"
         },
         3:{
             name: "Video"
@@ -368,34 +368,34 @@ Add the following code to include the new lab in the sitemap
       <ul>
         <li><a href="# " onClick={() => handleRedirect(actions,<lab#>,0)} >About</a></li>
         <li><a href="# " onClick={() => handleRedirect(actions,<lab#>,1)} >Reading</a></li>
-        <li><a href="# " onClick={() => handleRedirect(actions,<lab#>,2)} >Game</a></li>
+        <li><a href="# " onClick={() => handleRedirect(actions,<lab#>,2)} >Exercise</a></li>
         <li><a href="# " onClick={() => handleRedirect(actions,<lab#>,3)} >Video</a></li>
         <li><a href="# " onClick={() => handleRedirect(actions,<lab#>,4)} >Quiz</a></li>
       </ul>
     </div>
 
-## Game
-The game is the central component of the lab. It uses the following format: 
+## Exercise
+The exercise is the central component of the lab. It uses the following format: 
 1. User experiences the software as a normal user
 1. User experiences the software through emulation lens
-1. Game discusses the problems and solutions to address the inaccessible software
+1. Exercise discusses the problems and solutions to address the inaccessible software
 1. User repairs the software using code editor
 1. User views the accessible software with emulation lens
 
-When developing the lab, keep in mind the above format and ensure there is a gamepage for each step listed.   
-It is helpful to sort the activities within the lab into their own folder within **src > components > game > lab# > pages**   
-Also, any commonly used components in the activities should be placed into the **src > components > game > lab# > components** folder. Ie: a form that is reused or a Q/A type component.  
+When developing the lab, keep in mind the above format and ensure there is a exercisepage for each step listed.   
+It is helpful to sort the activities within the lab into their own folder within **src > components > exercise > lab# > pages**   
+Also, any commonly used components in the activities should be placed into the **src > components > exercise > lab# > components** folder. Ie: a form that is reused or a Q/A type component.  
 
 We will be covering the following files in this section:
-* Main.js: Imports all the game pages and is the component we call in App.js
-* GameStart.js: First page user lands on in the Game section, think of this as the instruction screen
-* DementiaAccessible.js: An example game page to demonstrate usage of pageservicetimer
-* Repair.js: The repair page where user makes repairs of the game
-* GameEnd.js: This component calls the gameComplete endpoint to let the database know the user has completed the game
+* Main.js: Imports all the exercise pages and is the component we call in App.js
+* ExerciseStart.js: First page user lands on in the Exercise section, think of this as the instruction screen
+* DementiaAccessible.js: An example exercise page to demonstrate usage of pageservicetimer
+* Repair.js: The repair page where user makes repairs of the exercise
+* ExerciseEnd.js: This component calls the exerciseComplete endpoint to let the database know the user has completed the exercise
 
 ### Main.js
 
-Create a **Main.js** file inside **src > components > game > lab#**
+Create a **Main.js** file inside **src > components > exercise > lab#**
 
 Here is an example of the file 
 
@@ -404,19 +404,19 @@ Here is an example of the file
     import {connect} from 'react-redux';
     import {Router} from '@reach/router';
     import '../../../assets/stylesheets/main.scss';
-    import {actions as gameActions } from "../../../reducers/lab#/GameReducer";
+    import {actions as exerciseActions } from "../../../reducers/lab#/ExerciseReducer";
     import {actions as repairActions } from '../../../reducers/lab#/RepairReducer';
-    import GameStart from './pages/GameStart';
+    import ExerciseStart from './pages/ExerciseStart';
     import PageLayoutRepair from "./pages/PageLayoutActivity/PageLayoutRepair";
     import DementiaAccessible from './pages/PageLayoutActivity/DementiaAccessible';
-    import GameEnd from "./pages/GameEnd";
+    import ExerciseEnd from "./pages/ExerciseEnd";
     const mapStateToProps = (state) => ({
      state: state
     });
   
     const mapDispatchToProps = dispatch => {
     return {
-      actions: bindActionCreators({ ...gameActions, ...repairActions}, dispatch),
+      actions: bindActionCreators({ ...exerciseActions, ...repairActions}, dispatch),
     };
     };
   
@@ -428,11 +428,11 @@ Here is an example of the file
       return (
         <div className="bottomSpace" >
           <Router className="app">
-            <GameStart default path="/" actions={actions}/>
+            <ExerciseStart default path="/" actions={actions}/>
             <PageLayoutRepair path ="/PageLayoutRepair" visible={state.repair5.repairVisible} data={state.repair5}
                               handlers={actions} state ={state} actions={actions}/>
             <DementiaAccessible path="/DementiaAccessible" actions={actions} state={state}/>
-            <GameEnd path="/GameEnd" actions={actions} state={state} />
+            <ExerciseEnd path="/ExerciseEnd" actions={actions} state={state} />
           </Router>
         </div>
       );
@@ -442,7 +442,7 @@ Here is an example of the file
     export default connect(mapStateToProps, mapDispatchToProps)(Main);
 
 
-### GameStart.js
+### ExerciseStart.js
 
 ### DementiaAccessible.js
 
@@ -499,7 +499,7 @@ The repair component is essential to each exercise, as this is the interactive s
 
 A quick breakdown of the above code shows how to implement each of these Repair components, such that they will display the proper coloring and styling based on code the developer plans to implement in the code block.
 
-### GameEnd.js
+### ExerciseEnd.js
 
 ## Quiz
 
@@ -583,21 +583,21 @@ Another change to make is in the **App.js** file found in **src > components > q
 
 
 ## Reducers
-The reducers allow us to manage the state of the application so other components can appropriately update based on state changes. For example, if the application is in Game Start mode, the footer will disappear to prevent in-game color/font changes.   
-For a new lab, we will be adding a GameReducer and RepairReducer.
+The reducers allow us to manage the state of the application so other components can appropriately update based on state changes. For example, if the application is in Exercise Start mode, the footer will disappear to prevent in-exercise color/font changes.   
+For a new lab, we will be adding a ExerciseReducer and RepairReducer.
 
-### GameReducer
-The game reducer manages the game start and game end. Once the user starts the game, we dispatch a start game action to this reducer in order to change the state, so components like the footer can be aware the game has started. Similarly, once the game ends, we can change the state so components like the navigation can be enabled again.
+### ExerciseReducer
+The exercise reducer manages the exercise start and exercise end. Once the user starts the exercise, we dispatch a start exercise action to this reducer in order to change the state, so components like the footer can be aware the exercise has started. Similarly, once the exercise ends, we can change the state so components like the navigation can be enabled again.
 
-Create **GameReducer.js** inside **src > components > game > lab#** with the following content
+Create **ExerciseReducer.js** inside **src > components > exercise > lab#** with the following content
 > 
 	import {
 		GAME_IDLE
 	} from '../../constants/lab#/index'; //UPDATE LAB #
 	
 	export const types = {
-		UPDATE_STATE: '@accessibility-lab/lab#/game/update_state', //UPDATE LAB #
-		ENABLE_END: '@accessibility-lab/lab#/game/enable_end'
+		UPDATE_STATE: '@accessibility-lab/lab#/exercise/update_state', //UPDATE LAB #
+		ENABLE_END: '@accessibility-lab/lab#/exercise/enable_end'
 	};
 	
 	export const initialState = {
@@ -630,9 +630,9 @@ Create **GameReducer.js** inside **src > components > game > lab#** with the fol
  
 
 ### RepairReducer
-The repair reducer holds the repair changes made in game so that the user may perform repairs again and so that the repaired game may know about the changes.
+The repair reducer holds the repair changes made in exercise so that the user may perform repairs again and so that the repaired exercise may know about the changes.
 
-Create **RepairReducer.js** inside **src > components > game > lab#** with the following content
+Create **RepairReducer.js** inside **src > components > exercise > lab#** with the following content
 
 > 
 
@@ -704,37 +704,37 @@ Once the reducers are created we need to import them in the index.js file, so th
 Import the reducers like so:
 > 
     import RepairReducer# from './lab#/RepairReducer';
-    import GameReducer# from './lab#/GameReducer';
+    import ExerciseReducer# from './lab#/ExerciseReducer';
 Next, add them to the `combineReducers` method:
 > 
 
-    game#: GameReducer#,
+    exercise#: ExerciseReducer#,
     repair#: RepairReducer#,
 
 ## Helpers
 The helpers are used by the redux reducers and the site navigation. Thus, we need to make the following changes inside the GetReducer and Redirect File. 
 ### GetReducer
-This file allows the rest of the site to know about the game state. Thus, we need to connect the lab's game reducer to the switch statement.  
-Add the following line: `case #: return state.game#.state` obove the default case. 
+This file allows the rest of the site to know about the exercise state. Thus, we need to connect the lab's exercise reducer to the switch statement.  
+Add the following line: `case #: return state.exercise#.state` obove the default case. 
 ### Redirect
 This file allows the site to display the correct lab on page load and update the redux appropriately. Inside the **stateChange()** function, locate the switch statement and add the following code: `case "Lab#": actions.setLab(#); break;` above the `case ""`. (around line 70)
 
 ## Services
 
-This section allows us to make the appropriate api calls to our backend to retrieve (GET) or store (POST) our data from the front end. We will be adding lab-specific files in this section: GameService and RepairService.
+This section allows us to make the appropriate api calls to our backend to retrieve (GET) or store (POST) our data from the front end. We will be adding lab-specific files in this section: ExerciseService and RepairService.
 
-### GameService
+### ExerciseService
 
-The GameService allows us to store game-specific data in our backend such as options the user selected in the game. Keep in mind repair specific data is covered in RepairService and time spent on any given page is already handled by PageService.js which does not need to be modified. 
+The ExerciseService allows us to store exercise-specific data in our backend such as options the user selected in the exercise. Keep in mind repair specific data is covered in RepairService and time spent on any given page is already handled by PageService.js which does not need to be modified. 
 
-Create **GameService.js** inside **src > services > lab#** . The following is an example of what that gameservice looks like. The specifics depend on the construction of the game and what you want to track during the game. 
+Create **ExerciseService.js** inside **src > services > lab#** . The following is an example of what that exerciseservice looks like. The specifics depend on the construction of the exercise and what you want to track during the exercise. 
 
 > 
 
     import API from '../API';
 	
 	const endpoints = {
-		SUBMIT_CHOICE: '/lab5/game/choice',
+		SUBMIT_CHOICE: '/lab5/exercise/choice',
 	};
 	
 	export default {
@@ -753,14 +753,14 @@ Here is the breakdown of the code above:
 
 1. Notice, we import the API file above, this allows us to leverage the existing POST and GET calls.
 1. We define the comma-separated endpoints using a constant.
-1. We export the `submitChoice()`function so that the game can call this function. If you have more than one function, simply append it below using a comma
+1. We export the `submitChoice()`function so that the exercise can call this function. If you have more than one function, simply append it below using a comma
     1. Notice the parameters are the react server url (our backend) + the specific endpoint
-    1. We pass into the body our data we want to store. In this case we are storing data related to in-game question/answers.
+    1. We pass into the body our data we want to store. In this case we are storing data related to in-exercise question/answers.
 
 ### RepairService
 The RepairService allows us to store information pertaining to the repair. Every time the user clicks submit repair, this service is called.   
 Create **RepairService.js** inside **src > services > lab#** 
-The code flow is much like the GameService, however, there are two ways of structuring it. If there is only one repair performed in the game, then you may pass in the body the exact choices made by the user like so: 
+The code flow is much like the ExerciseService, however, there are two ways of structuring it. If there is only one repair performed in the exercise, then you may pass in the body the exact choices made by the user like so: 
 
 > 
 
@@ -790,7 +790,7 @@ However, if there are multiple repairs, you will want to specify the **activity*
         }
     };
 
-Notice, repair is a json object constructed in the game repair
+Notice, repair is a json object constructed in the exercise repair
 ## App.js
 
 The App.js file declares all the routes for the front end. So, when a user navigates to all.rit.edu/Lab#, the proper component will be displayed.  
@@ -800,14 +800,14 @@ Begin by importing in the lab components at the top of app.js
 
     import {default as AboutLab#} from "./components/body/lab#/about";
     import {default as ReadingLab#} from "./components/body/lab#/reading";
-    import {default as GameLab#} from "./components/game/lab#/Main";
+    import {default as ExerciseLab#} from "./components/exercise/lab#/Main";
     import {default as VideoLab#} from "./components/body/lab#/video";
 
-Next, we need to add the imported component into the router (around line 80). Note, the components are grouped together (ie Reading, Game, etc). Please add new imports in the respective groups for readability and organization purposes. 
+Next, we need to add the imported component into the router (around line 80). Note, the components are grouped together (ie Reading, Exercise, etc). Please add new imports in the respective groups for readability and organization purposes. 
 
 1. About Component: Add `<AboutLab# path="/Lab#/"/>` and `<AboutLab5 path="/Lab5/About"/>`
 1. Reading Component: Add `<ReadingLab5 path="/Lab5/Reading"/>`
-1. Game Component: Add `<GameLab5 path="/Lab5/Game/*" />`
+1. Exercise Component: Add `<ExerciseLab5 path="/Lab5/Exercise/*" />`
 1. Video Component: Add `<VideoLab5 path="/Lab5/Video" />`
 
 
@@ -821,11 +821,11 @@ Note: All folder paths assume we are starting in the server folder
 
 ## Pre-Work
 1. Creating folders in the following sections:  
-   1. controllers: create a 'lab#' folder. This will hold the controller files - GameController and RepairController  
-   1. services: create a 'lab#' folder. This will hold the services files which correspond to the controller files - GameService and RepairService  
-   1. database > models: create a 'lab#' folder. This will hold the model files specific to the lab - Game and Repair  
-       1. src > components > game > lab#:  create a 'components' folder. This will hold all shared game components for that lab  
-       1. src > components > game > lab#: create a 'pages' folder. This will hold the individual game pages  
+   1. controllers: create a 'lab#' folder. This will hold the controller files - ExerciseController and RepairController  
+   1. services: create a 'lab#' folder. This will hold the services files which correspond to the controller files - ExerciseService and RepairService  
+   1. database > models: create a 'lab#' folder. This will hold the model files specific to the lab - Exercise and Repair  
+       1. src > components > exercise > lab#:  create a 'components' folder. This will hold all shared exercise components for that lab  
+       1. src > components > exercise > lab#: create a 'pages' folder. This will hold the individual exercise pages  
       
 
 Next, we will employ a top-down strategy, starting with the top of the directory and work downward. 
@@ -836,42 +836,42 @@ The routes allow us to receive the API calls from the front-end services and app
 
 We will begin by adding our controller inputs to the file. Keep in mind, the controllers haven't been created yet, however, for organizational reasons we update the routes file first. 
 
-As mentioned above, the repair and game service send the game and repair information to the backend. Thus we need to import the controllers like so:
+As mentioned above, the repair and exercise service send the exercise and repair information to the backend. Thus we need to import the controllers like so:
 > 
     //LAB5 Controller
     let RepairControllerLab# = require('../controllers/lab#/RepairController');
-    let GameControllerLab# = require('../controllers/lab#/GameController');
+    let ExerciseControllerLab# = require('../controllers/lab#/ExerciseController');
 
 Next, we declare the routes and call the imported controllers
 
 > 
-    router.post('/lab#/game/choice', GameControllerLab#.submitChoice) 
+    router.post('/lab#/exercise/choice', ExerciseControllerLab#.submitChoice) 
     router.post('/lab#/repair/submit', RepairControllerLab#.submitChange);
-The game route will be different depending on what is stored and the exact endpoint in GameService.js in the client side
+The exercise route will be different depending on what is stored and the exact endpoint in ExerciseService.js in the client side
 
 
 ## Controllers
 The controllers allow us to dispatch the request to appropriate server-side services and respond back to the front end with a success message upon successful data retrieval/creation
 
-We will be creating a repair and game controller that match the routes we declared earlier
+We will be creating a repair and exercise controller that match the routes we declared earlier
 
-### Game Controller 
-This controller stores game relevant data into the database  
+### Exercise Controller 
+This controller stores exercise relevant data into the database  
 
-Create **GameController.js** inside **controllers > lab#** 
+Create **ExerciseController.js** inside **controllers > lab#** 
 > 
 
-    const GameService = require('../../services/lab#/GameService');
+    const ExerciseService = require('../../services/lab#/ExerciseService');
     
     exports.submitChoice = (req, res) => {
-        GameService.submitChoice({
+        ExerciseService.submitChoice({
             usersessionid: req.session.token, //HELPS TO CONNECT GAME DATA TO A USER
             question: req.body.question, //DATA TO BE STORED, SENT THROUGH req.body
             correct: req.body.correct, //DATA TO STORE
             options: req.body.options, //DATA TO STORE
             selectedoption: req.body.selectedoption, //DATA TO STORE
         }).then((id) => {
-            req.session.game = id; //STORES GAME ID FOR FUTURE BACKEND CALLS
+            req.session.exercise = id; //STORES GAME ID FOR FUTURE BACKEND CALLS
             res.sendStatus(200); //SENDS SUCCESS CODE TO THE FRONTEND
         });
     };
@@ -898,23 +898,23 @@ An example of this looks like:
 ## Services
 Now that the controller is created, we need the respective services that will interact with the database model to store the data
 
-We will create a game and repair service 
+We will create a exercise and repair service 
 
-## GameService
-Create **GameService.js** inside **services> lab#** 
+## ExerciseService
+Create **ExerciseService.js** inside **services> lab#** 
 
 > 
     const db = require('../../database');
     exports.submitChoice = (data) => {
 	if (data.usersessionid){
-		return db.GameLab#.create({
+		return db.ExerciseLab#.create({
 			usersessionid: data.usersessionid,
 			question: data.question,
 			correct: data.correct,
 			selectedoption:data.selectedoption,
 			options: data.options
-		}).then((game) => {
-			return game.gameid;
+		}).then((exercise) => {
+			return exercise.exerciseid;
 		}).catch((err) => {
 			console.log(err);
 		})
@@ -943,16 +943,16 @@ Create **RepairService.js** inside **services> lab#**
 	};
 
 ## Model
-The model defines the column attributes of the table we are creating in the database. We will be creating a table for the repair and the game.  
+The model defines the column attributes of the table we are creating in the database. We will be creating a table for the repair and the exercise.  
 
-### Game
-Create **Game.js** inside **services> lab#** 
+### Exercise
+Create **Exercise.js** inside **services> lab#** 
 > 
 	module.exports = (sequelize, DataTypes) => {
-		const Game = sequelize.define(
-			'GameLab#',
+		const Exercise = sequelize.define(
+			'ExerciseLab#',
 			{
-				gameid: {                         //AUTOPOPULATE A GAMEID FOR EACH ENTRY
+				exerciseid: {                         //AUTOPOPULATE A GAMEID FOR EACH ENTRY
 					type: DataTypes.INTEGER,
 					unique: true,
 					primaryKey: true,
@@ -966,10 +966,10 @@ Create **Game.js** inside **services> lab#**
 				selectedoption: { type: DataTypes.STRING },
 				options: { type: DataTypes.STRING }
 			},
-			{ tableName: 'lab#_game' }   //REPLACE WITH LAB#
+			{ tableName: 'lab#_exercise' }   //REPLACE WITH LAB#
 		);
-		Game.sync();
-		return Game;
+		Exercise.sync();
+		return Exercise;
 	};
 
 
