@@ -283,7 +283,6 @@ export default Reading;
 This video component displays empathy-creating videos from youtube
 Create a **video.js** file inside src > components > body > lab# with the following content  
  
-> 
 ```js
     import React, {useEffect} from "react";
     
@@ -328,7 +327,6 @@ Inside **client > src > assets > labs** upload the image. Ensure it is a square 
 
 Once the image is uploaded, we add the following code to include the new lab on the landing page
 
-> 
 ```js
     <div class="row"> //IF THIS IS AN ODD LAB IE LAB 3, THEN DON'T CREATE A NEW ROW
       <div class="col-md-4 portfolio-item">
@@ -356,11 +354,10 @@ Once the image is uploaded, we add the following code to include the new lab on 
       </div>
       </div>
 ```
+
 ### Sitemap.js
 Add the following code to include the new lab in the sitemap
-
-> 
-```
+```js
     <div class="col-md-4">
       <h4 class="service-heading">
         <a href="# " onClick={() => handleRedirect(actions, <lab#>, 0)} >Lab #</a> //REPLACE WITH ACTUAL LAB #
@@ -398,9 +395,7 @@ We will be covering the following files in this section:
 Create a **Main.js** file inside **src > components > exercise > lab#**
 
 Here is an example of the file 
-
-
-```js
+```js 
     import React, {Component} from 'react';
     import {connect} from 'react-redux';
     import {Router} from '@reach/router';
@@ -441,7 +436,6 @@ Here is an example of the file
     }
   
     export default connect(mapStateToProps, mapDispatchToProps)(Main);
-
 ```
 ### ExerciseStart.js
 
@@ -459,8 +453,7 @@ The repair component is essential to each exercise, as this is the interactive s
 6) HTMLText.jsx - A simple wrapper class that is implemented when the developer wishes to insert text under an HTMLTag component, and colors the text a singular color as it would appear in an IDE.
 7) Tab.jsx - A Tab component will move an element 3 spaces to the right without need to insert multiple HTML spaces. Should be called inside of a CodeLine component, NOT inside of any of the Text or Tag components.
 8) CodeBlockInput.jsx - A styled input that will accept any standard input parameters. Should be called inside a CodeLine component.
-
-```js
+```js 
      <CodeBlock fileName={fileName}>
           <ReactText>export const ReactText = (props) = &#123;</ReactText>
 
@@ -505,8 +498,6 @@ A quick breakdown of the above code shows how to implement each of these Repair 
 ## Quiz
 
 This is a database-driven component that handles the generation of quiz questions for the specified lab. To add a new set of questions for a Quiz section for a new lab, you must log in to DataGrip using the all_db@localhost database, go to the database labelled 'testing', and find the 'labs' table. If the lab you are currently working on has been entered into the table, find the 'quiz' column for the specified lab, and enter the agreed upon questions and their respective answers. Below is a working example of how a Quiz section should be inputted in the quiz column, including how to set up correct/incorrect answers and allow multiple correct answers:
-
-> 
 
 ```js
 [
@@ -628,7 +619,6 @@ Create **ExerciseReducer.js** inside **src > components > exercise > lab#** with
 		updateState: (state) => ({ type: types.UPDATE_STATE, state }),
 		enableEnd: (state) => ({ type: types.ENABLE_END, state })
 	};
- 
 ```
 ### RepairReducer
 The repair reducer holds the repair changes made in exercise so that the user may perform repairs again and so that the repaired exercise may know about the changes.
@@ -636,6 +626,7 @@ The repair reducer holds the repair changes made in exercise so that the user ma
 Create **RepairReducer.js** inside **src > components > exercise > lab#** with the following content
 
 ```js
+
 	export const types = {
 		UPDATE_REPAIR: '@accessibility-lab/lab#/repair/update_repair',
 		UPDATE_TAB: '@accessibility-lab/lab#/repair/update_tab',
@@ -698,19 +689,22 @@ Create **RepairReducer.js** inside **src > components > exercise > lab#** with t
 		closeRepair: () => ({ type: types.CLOSE_REPAIR })
 	};
 ```
+
 ### Index.js
 Once the reducers are created we need to import them in the index.js file, so they can be accessed anywhere in the application
 
 Import the reducers like so:
-```js
+```js 
     import RepairReducer# from './lab#/RepairReducer';
     import ExerciseReducer# from './lab#/ExerciseReducer';
 ```
+
 Next, add them to the `combineReducers` method:
 ```js
     exercise#: ExerciseReducer#,
     repair#: RepairReducer#,
 ```
+
 ## Helpers
 The helpers are used by the redux reducers and the site navigation. Thus, we need to make the following changes inside the GetReducer and Redirect File. 
 ### GetReducer
@@ -728,8 +722,6 @@ This section allows us to make the appropriate api calls to our backend to retri
 The ExerciseService allows us to store exercise-specific data in our backend such as options the user selected in the exercise. Keep in mind repair specific data is covered in RepairService and time spent on any given page is already handled by PageService.js which does not need to be modified. 
 
 Create **ExerciseService.js** inside **src > services > lab#** . The following is an example of what that exerciseservice looks like. The specifics depend on the construction of the exercise and what you want to track during the exercise. 
-
-> 
 ```js
     import API from '../API';
 	
@@ -748,7 +740,8 @@ Create **ExerciseService.js** inside **src > services > lab#** . The following i
 			});
 		}
 	};
-```js
+```
+
 Here is the breakdown of the code above: 
 
 1. Notice, we import the API file above, this allows us to leverage the existing POST and GET calls.
@@ -762,8 +755,7 @@ The RepairService allows us to store information pertaining to the repair. Every
 Create **RepairService.js** inside **src > services > lab#** 
 The code flow is much like the ExerciseService, however, there are two ways of structuring it. If there is only one repair performed in the exercise, then you may pass in the body the exact choices made by the user like so: 
 
-> 
-
+```js
     export default {
         submitRepair: (cowAltValue,
                        carAltValue,
@@ -777,11 +769,10 @@ The code flow is much like the ExerciseService, however, there are two ways of s
             });
         }
     };
+```
 
 However, if there are multiple repairs, you will want to specify the **activity** that the repair is for and the value in a json format (since tables shouldn't have multivalued attributes)
-
-> 
-
+```js 
     export default {
         submitRepair: (activity, repair) => {
             return API.postWithBody(process.env.REACT_APP_SERVER_URL + endpoints.SUBMIT_REPAIR, {
@@ -789,6 +780,7 @@ However, if there are multiple repairs, you will want to specify the **activity*
             })
         }
     };
+```
 
 Notice, repair is a json object constructed in the exercise repair
 ## App.js
@@ -796,12 +788,12 @@ Notice, repair is a json object constructed in the exercise repair
 The App.js file declares all the routes for the front end. So, when a user navigates to all.rit.edu/Lab#, the proper component will be displayed.  
 In order to add the new lab to the site, we need to add it's routes as well.  
 Begin by importing in the lab components at the top of app.js
-> 
-
+```js
     import {default as AboutLab#} from "./components/body/lab#/about";
     import {default as ReadingLab#} from "./components/body/lab#/reading";
     import {default as ExerciseLab#} from "./components/exercise/lab#/Main";
     import {default as VideoLab#} from "./components/body/lab#/video";
+```
 
 Next, we need to add the imported component into the router (around line 80). Note, the components are grouped together (ie Reading, Exercise, etc). Please add new imports in the respective groups for readability and organization purposes. 
 
@@ -837,16 +829,16 @@ The routes allow us to receive the API calls from the front-end services and app
 We will begin by adding our controller inputs to the file. Keep in mind, the controllers haven't been created yet, however, for organizational reasons we update the routes file first. 
 
 As mentioned above, the repair and exercise service send the exercise and repair information to the backend. Thus we need to import the controllers like so:
-> 
+```js
     //LAB5 Controller
     let RepairControllerLab# = require('../controllers/lab#/RepairController');
     let ExerciseControllerLab# = require('../controllers/lab#/ExerciseController');
-
+```
 Next, we declare the routes and call the imported controllers
-
-> 
+```js
     router.post('/lab#/exercise/choice', ExerciseControllerLab#.submitChoice) 
     router.post('/lab#/repair/submit', RepairControllerLab#.submitChange);
+```
 The exercise route will be different depending on what is stored and the exact endpoint in ExerciseService.js in the client side
 
 
@@ -859,10 +851,9 @@ We will be creating a repair and exercise controller that match the routes we de
 This controller stores exercise relevant data into the database  
 
 Create **ExerciseController.js** inside **controllers > lab#** 
-> 
-
+```js
     const ExerciseService = require('../../services/lab#/ExerciseService');
-    
+
     exports.submitChoice = (req, res) => {
         ExerciseService.submitChoice({
             usersessionid: req.session.token, //HELPS TO CONNECT GAME DATA TO A USER
@@ -875,6 +866,7 @@ Create **ExerciseController.js** inside **controllers > lab#**
             res.sendStatus(200); //SENDS SUCCESS CODE TO THE FRONTEND
         });
     };
+```
 
 
 ### RepairController
@@ -882,8 +874,7 @@ This controller stores the repair information into the database
 
 Create **RepairController.js** inside **controllers > lab#** 
 An example of this looks like: 
-> 
-
+```js
 	const RepairService = require('../../services/lab#/RepairService');
 	
 	exports.submitChange = (req, res) => {
@@ -894,6 +885,7 @@ An example of this looks like:
 			res.sendStatus(200);
 		});
 	};
+```
 
 ## Services
 Now that the controller is created, we need the respective services that will interact with the database model to store the data
@@ -903,7 +895,7 @@ We will create a exercise and repair service
 ## ExerciseService
 Create **ExerciseService.js** inside **services> lab#** 
 
-> 
+```js
     const db = require('../../database');
     exports.submitChoice = (data) => {
 	if (data.usersessionid){
@@ -922,11 +914,11 @@ Create **ExerciseService.js** inside **services> lab#**
 	return Promise.resolve();
 
     };
+```
 
 ## RepairService
 Create **RepairService.js** inside **services> lab#** 
-
-> 
+```js 
 	const db = require('../../database');
 	
 	exports.submitChange = (data) => {
@@ -941,13 +933,14 @@ Create **RepairService.js** inside **services> lab#**
 				console.log(err);
 			});
 	};
+```
 
 ## Model
 The model defines the column attributes of the table we are creating in the database. We will be creating a table for the repair and the exercise.  
 
 ### Exercise
 Create **Exercise.js** inside **services> lab#** 
-> 
+```js 
 	module.exports = (sequelize, DataTypes) => {
 		const Exercise = sequelize.define(
 			'ExerciseLab#',
@@ -971,12 +964,12 @@ Create **Exercise.js** inside **services> lab#**
 		Exercise.sync();
 		return Exercise;
 	};
+```
 
 
 ### Repair
 Create **Repair.js** inside **services> lab#** 
-> 
-
+```js
 	module.exports = (sequelize, DataTypes) => {
 		const Repair = sequelize.define(
 			'RepairLab#',
@@ -999,6 +992,7 @@ Create **Repair.js** inside **services> lab#**
 		Repair.sync();
 		return Repair;
 	};
+```
 
 # Ending
 That's all! You've completed the lab. Now, you will open a pull request on github and once merged, see it published onto the site. If you have any questions, please refer to the existing code base for code patterns and examples. In addition, documentation on the database entities can be found in the documentation directory inside the repository.  
