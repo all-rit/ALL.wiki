@@ -7,8 +7,8 @@ Note: All folder paths assume we are starting in the client folder
 1. Creating folders in the following sections:  
    1. src > components > body: create a 'lab#' folder. This will hold the about, reading and video file  
    1. src > components > game: create a 'lab#' folder. This will hold all the game components   
-       1. src > components > game > lab#:  create a 'components' folder. This will hold all shared game components for that lab
-       1. src > components > game > lab#: create a 'pages' folder. This will hold the individual game pages
+       1. src > components > exercise > lab#:  create a 'components' folder. This will hold all shared game components for that lab
+       1. src > components > exercise > lab#: create a 'pages' folder. This will hold the individual game pages
    1. src > components > quiz > api: create a 'Lab#' folder. This will hold all the quiz questions
    1. src > constants: create a 'lab#' folder. This will hold the constants file for the lab
    1. src > reducers: create a 'lab#' folder. This will hold lab-specific reducers - App, Game, and RepairReducer
