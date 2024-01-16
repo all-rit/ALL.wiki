@@ -852,17 +852,27 @@ Create **ExerciseController.js** inside **controllers > lab#**
 ```js
     const ExerciseService = require('../../services/lab#/ExerciseService');
 
-    exports.submitChoice = (req, res) => {
-        ExerciseService.submitChoice({
-            usersessionid: req.session.token, //HELPS TO CONNECT GAME DATA TO A USER
-            question: req.body.question, //DATA TO BE STORED, SENT THROUGH req.body
-            correct: req.body.correct, //DATA TO STORE
-            options: req.body.options, //DATA TO STORE
-            selectedoption: req.body.selectedoption, //DATA TO STORE
-        }).then((id) => {
-            req.session.exercise = id; //STORES GAME ID FOR FUTURE BACKEND CALLS
-            res.sendStatus(200); //SENDS SUCCESS CODE TO THE FRONTEND
-        });
+   async function submitChoice(req, res){
+       const { body, session } = req;
+       const { token } = session;
+       const { question, correct, options } = body;
+       try {
+          const response = await ExerciseService.submitChoice({
+                usersessionid: token, //HELPS TO CONNECT GAME DATA TO A USER
+                question: question, //DATA TO BE STORED, SENT THROUGH req.body
+                correct: correct, //DATA TO STORE
+                options: options, //DATA TO STORE
+                selectedoption: selectedoption, //DATA TO STORE
+          });
+          res.sendStatus(200); //SENDS SUCCESS CODE TO THE FRONTEND
+          return response;
+       } catch (err) {
+          console.error(err);
+       }
+
+       module.exports = {
+        submitChoice
+      }
     };
 ```
 
@@ -873,16 +883,25 @@ This controller stores the repair information into the database
 Create **RepairController.js** inside **controllers > lab#** 
 An example of this looks like: 
 ```js
-	const RepairService = require('../../services/lab#/RepairService');
-	
-	exports.submitChange = (req, res) => {
-		RepairService.submitChange({
-			usersessionid: req.session.token, //ASSOCIATES DATA TO USER
- 			cowAltValue: req.body.cowAltValue //THIS 'body.cowAltValue' NEEDS TO MATCH THE PARAMETER NAME IN REPAIRSERVICE.JS CLIENT SIDE 
-		}).then(() => {
-			res.sendStatus(200);
-		});
-	};
+  const RepairService = require('../../services/lab#/RepairService');
+  
+  async function submitChange(req, res){
+   try {
+       // destructure the body of the request
+      const {token, cowAltValue} = req.body
+      const response = await RepairService.submitChange({
+        usersessionid: token, //ASSOCIATES DATA TO USER
+        cowAltValue: cowAltValue //THIS 'body.cowAltValue' NEEDS TO MATCH THE PARAMETER NAME IN REPAIRSERVICE.JS CLIENT SIDE 
+      });
+      return response;   
+    } catch(err) {
+    console.error(err);
+    }
+
+  module.exports{
+    submitChange
+  }
+ }
 ```
 
 ## Services
@@ -894,43 +913,46 @@ We will create a exercise and repair service
 Create **ExerciseService.js** inside **services> lab#** 
 
 ```js
-    const db = require('../../database');
-    exports.submitChoice = (data) => {
-	if (data.usersessionid){
-		return db.ExerciseLab#.create({
-			usersessionid: data.usersessionid,
-			question: data.question,
-			correct: data.correct,
-			selectedoption:data.selectedoption,
-			options: data.options
-		}).then((exercise) => {
-			return exercise.exerciseid;
-		}).catch((err) => {
-			console.log(err);
-		})
-	}
-	return Promise.resolve();
-
-    };
+  const db = require('../../database');
+  async function submitChoice(data){    
+    try{
+      if (data.usersessionid){
+        const response  = await db.ExerciseLab#.create({
+          usersessionid: data.usersessionid,
+          question: data.question,
+          correct: data.correct,
+          selectedoption:data.selectedoption,
+          options: data.options
+        });
+        return response;
+      }
+    }catch((err) => {
+      console.log(err);
+    })
+ }
 ```
 
 ## RepairService
 Create **RepairService.js** inside **services> lab#** 
 ```js 
-	const db = require('../../database');
 	
-	exports.submitChange = (data) => {
-		return db.RepairLab5.create({
-				usersessionid: data.usersessionid, //USER TO STORE
-				cowAltValue: data.cowAltValue //REPAIR DATA TO STORE
-			})
-			.then(() => {
-				return true;
-			})
-			.catch((err) => {
-				console.log(err);
-			});
-	};
+  const db = require('../../database');
+  async function submitChange(data){
+  try {
+    const created = await db.RepairLab5.create({
+     usersessionid: data.usersessionid, //USER TO STORE
+     cowAltValue: data.cowAltValue //REPAIR DATA TO STORE
+   });
+    return true;
+  }catch (err) {
+    console.error(err);
+  }
+ }
+
+  module.exports = {
+    submitChange
+  }
+;
 ```
 
 ## Model
